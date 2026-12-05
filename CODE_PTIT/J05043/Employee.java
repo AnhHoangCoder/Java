@@ -25,18 +25,15 @@ public class Employee {
     }
 
     public int advance(){
-        int ale = allowance();
-        int slr = salary();
-        if((ale + slr) * 2 / 3 < 25000){
-            return (int) Math.round((ale + slr) / 1000.0) * 1000;
+        double adv = (allowance() + salary()) * 2.0 / 3;
+        if(adv < 25000){
+            return (int) (Math.round(adv / 1000.0) * 1000);
         }
-        else{
-            return 25000;
-        }
+        return 25000;
     }
 
     public int balance(){
-        return salary() - advance();
+        return salary() + allowance() - advance();
     }
 
     @Override
