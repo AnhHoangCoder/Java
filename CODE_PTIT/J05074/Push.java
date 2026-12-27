@@ -48,14 +48,11 @@ public class Push {
             sts.add(new Student(id, name, lop));
         }
 
-        StringBuilder ans = new StringBuilder();
-
         for(int i = 0; i < n; i++){
             String[] a = br.readLine().trim().split("\\s+");
             for(Student s: sts){
                 if(s.getId().equals(a[0])){
                     s.diemDanh(a[1]);
-                    ans.append(s).append("\n");
                     break;
                 }
             }
